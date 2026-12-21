@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Tests
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# Données vidéo
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Modeles
+*.task
+*.pt
+*.onnx
+
+# Variables d'environnement
+.env
