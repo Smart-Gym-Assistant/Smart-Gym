@@ -1,92 +1,60 @@
 # Cadrage méthodologique — Smart Gym Assistant
 
-**Réalisé par :** Manar Lahouel et Oumayma Bayar
-
 ## 1. Contexte
 
-La pratique sportive nécessite une exécution régulière et adaptée des mouvements. Cependant, les utilisateurs ne disposent pas toujours d'un accompagnement permettant de suivre leurs exercices et d'obtenir un retour immédiat sur leur exécution.
-
-Les techniques de Computer Vision et de Landmark Tracking permettent d'exploiter les informations corporelles présentes dans une vidéo afin d'automatiser l'analyse des mouvements.
+La Computer Vision permet d'analyser les mouvements humains à partir d'une caméra et d'assister les utilisateurs pendant leurs séances sportives sans nécessiter de capteurs physiques supplémentaires.
 
 ## 2. Problématique
 
-Comment concevoir un assistant sportif intelligent capable de reconnaître automatiquement plusieurs exercices physiques, de compter les répétitions et de fournir un retour sur les mouvements à partir d'une simple caméra ?
+Comment concevoir un coach sportif virtuel capable de reconnaître automatiquement plusieurs exercices, de compter leurs répétitions et d'identifier les erreurs d'exécution en temps réel à partir d'un flux webcam ?
 
 ## 3. Objectif général
 
-Développer une application de Computer Vision exploitant le suivi temporel des landmarks corporels pour analyser automatiquement les exercices sportifs.
+Développer une application intelligente de coaching sportif basée sur le Landmark Tracking, le Machine Learning et l'analyse temporelle des mouvements.
 
 ## 4. Objectifs spécifiques
 
-- Détecter les points caractéristiques du corps humain.
-- Suivre les mouvements au cours du temps.
-- Calculer les angles articulaires.
-- Reconnaître automatiquement les exercices.
-- Compter les répétitions.
-- Identifier les mouvements incomplets et les écarts par rapport aux règles définies.
-- Fournir un feedback visuel.
-- Générer des statistiques de séance.
-- Évaluer les performances sur des vidéos inédites.
+- Détecter et suivre les points caractéristiques du corps humain.
+- Reconnaître automatiquement sept exercices sportifs.
+- Compter les répétitions et identifier les cycles incomplets.
+- Distinguer les mouvements corrects et incorrects.
+- Fournir des indications de correction.
+- Analyser les exercices en temps réel avec une webcam.
+- Générer un bilan de séance.
 
-## 5. Périmètre fonctionnel
+## 5. Données
 
-L'application prend en charge trois exercices :
+Le projet exploite le dataset public « A Multi-View Raw Video Dataset of Seven Fitness Exercises with Good/Bad Form Labels », publié sur Mendeley Data.
 
-- Squat.
-- Biceps Curl.
-- Jumping Jack.
+Ce corpus contient des vidéos réelles de sept exercices, annotées selon leur qualité d'exécution, avec plusieurs vues et plusieurs participants.
 
-Les entrées seront des vidéos enregistrées ou un flux webcam local.
+Source : https://data.mendeley.com/datasets/kgbb3yn47p/3
 
-Les sorties seront le type d'exercice identifié, le nombre de répétitions, les angles articulaires et les indications relatives au mouvement observé.
+DOI : 10.17632/kgbb3yn47p.3
 
-## 6. Méthodologie retenue
+Licence : CC BY 4.0.
 
-1. Collecte et annotation des vidéos.
-2. Utilisation d'un modèle préentraîné de Pose Estimation.
-3. Extraction et suivi des landmarks.
-4. Calcul des caractéristiques articulaires.
-5. Reconnaissance temporelle des exercices.
-6. Comptage des répétitions par machines à états.
-7. Analyse des mouvements.
-8. Intégration dans une application.
-9. Évaluation et validation expérimentale.
+## 6. Méthodologie
 
-## 7. Données utilisées
+1. Télécharger et explorer le dataset.
+2. Préparer les annotations et les ensembles d'entraînement, de validation et de test.
+3. Extraire les landmarks corporels avec MediaPipe.
+4. Calculer les caractéristiques spatiales et temporelles des mouvements.
+5. Entraîner un modèle de reconnaissance des exercices.
+6. Entraîner un modèle d'évaluation de la qualité.
+7. Développer un compteur de répétitions.
+8. Développer les règles de feedback.
+9. Intégrer le traitement en temps réel.
+10. Évaluer les performances et les limites de l'application.
 
-Le corpus sera principalement constitué de vidéos réelles filmées par les membres du binôme avec le consentement des participants.
+## 7. Technologies
 
-Un objectif initial de 45 vidéos est fixé, soit 15 vidéos par exercice.
+Python 3.13, Visual Studio Code, OpenCV, MediaPipe, Scikit-learn, NumPy, Pandas, Streamlit, Git et GitHub.
 
-Les vidéos seront annotées manuellement avec le nom de l'exercice, le nombre réel de répétitions et les conditions de réalisation.
+## 8. Évaluation
 
-Une partie des données sera réservée exclusivement aux tests de généralisation.
+Les performances seront mesurées à l'aide de l'Accuracy, Precision, Recall, F1-score, de la matrice de confusion, de l'erreur absolue moyenne de comptage et du temps de traitement vidéo.
 
-## 8. Technologies
+## 9. Limites
 
-- Python.
-- OpenCV.
-- MediaPipe.
-- NumPy.
-- Streamlit.
-- Scikit-learn.
-- Git et GitHub.
-- Visual Studio Code.
-
-## 9. Évaluation
-
-Les performances seront évaluées à l'aide des métriques suivantes :
-
-- Accuracy.
-- Precision.
-- Recall.
-- F1-score.
-- Matrice de confusion.
-- Erreur absolue moyenne du comptage.
-- FPS et stabilité du suivi.
-
-## 10. Limites envisagées
-
-Le fonctionnement peut être affecté par les occultations, les variations d'éclairage, la position de la caméra et les mouvements non reconnus.
-
-Les indications produites par l'application correspondent à des règles expérimentales d'analyse vidéo et ne constituent pas une évaluation médicale ou professionnelle des postures.
+Les annotations Good/Bad ne permettent pas à elles seules d'identifier chaque erreur biomécanique. Le système complétera la classification par des règles de mouvement explicites. Le feedback sera une assistance visuelle expérimentale et non une expertise médicale ou un remplacement d'un coach professionnel.
