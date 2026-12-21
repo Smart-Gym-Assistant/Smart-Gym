@@ -1,8 +1,10 @@
 import streamlit as st
 
-from config.settings import PROJECT_NAME
-from config.settings import AUTHORS
-from config.settings import EXERCISES
+from config.settings import (
+    PROJECT_NAME,
+    EXERCISES,
+    AUTHORS
+)
 
 st.set_page_config(
     page_title=PROJECT_NAME,
@@ -12,35 +14,53 @@ st.set_page_config(
 
 st.title("🏋️ Smart Gym Assistant")
 
-st.subheader("Coach sportif intelligent")
+st.subheader(
+    "Votre coach sportif intelligent"
+)
 
 st.write(
-    "Application de Computer Vision basée "
-    "sur le Landmark Tracking."
+    "Reconnaissance des exercices, "
+    "comptage des répétitions et correction "
+    "des mouvements en temps réel."
 )
 
-st.sidebar.title("Menu")
+st.sidebar.title("Séance sportive")
 
 st.sidebar.selectbox(
-    "Mode d'utilisation",
-    ["Vidéo", "Webcam"]
+    "Mode de reconnaissance",
+    ["Automatique"] + EXERCISES
 )
 
-st.subheader("Exercices pris en charge")
+st.subheader("Exercices disponibles")
 
-col1, col2, col3 = st.columns(3)
+columns = st.columns(3)
 
-for col, exercise in zip(
-    [col1, col2, col3],
-    EXERCISES
-):
-    col.metric(exercise, 0, delta=None)
+for index, exercise in enumerate(EXERCISES):
 
-st.info("J1 : Initialisation du projet.")
+    columns[index % 3].metric(
+        exercise,
+        0
+    )
 
 st.divider()
 
-st.write("Réalisé par :")
+st.subheader("Analyse en direct")
 
-for author in AUTHORS:
-    st.write(f"- {author}")
+st.info(
+    "Le moteur de coaching en direct "
+    "sera intégré dans les prochaines étapes."
+)
+
+st.subheader("Bilan de séance")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Répétitions totales", 0)
+col2.metric("Correctes", 0)
+col3.metric("À corriger", 0)
+
+st.divider()
+
+st.caption(
+    "Réalisé par : " + " et ".join(AUTHORS)
+)
