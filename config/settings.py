@@ -82,3 +82,19 @@ FEATURES_DIR = PROCESSED_DATA_DIR / "features"
 EXERCISE_MODEL_PATH = MODEL_DIR / "exercise_classifier.joblib"
 
 MIN_EXERCISE_CONFIDENCE = 0.70
+
+# J5 - Repetition Counter
+
+MIN_REP_DURATION_MS = 250
+
+MAX_REP_DURATION_MS = 10000
+
+MAX_POSE_GAP_MS = 500
+
+STABLE_FRAMES = 2
+
+# Classification de la qualité
+
+QUALITY_MODEL_PATH = MODEL_DIR / "quality_classifier.joblib"
+
+MIN_QUALITY_CONFIDENCE = 0.60
