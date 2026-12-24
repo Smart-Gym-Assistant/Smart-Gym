@@ -1,0 +1,13 @@
+                   precision    recall  f1-score   support
+
+      biceps_curl       0.83      0.94      0.88       454
+     dumbbell_row       0.91      0.87      0.89       448
+          push_up       0.99      1.00      0.99       284
+   shoulder_press       0.85      0.87      0.86       431
+        side_bend       0.87      0.90      0.88       449
+            squat       0.97      0.85      0.90       458
+triceps_extension       0.91      0.88      0.89       445
+
+         accuracy                           0.90      2969
+        macro avg       0.90      0.90      0.90      2969
+     weighted avg       0.90      0.90      0.90      2969
