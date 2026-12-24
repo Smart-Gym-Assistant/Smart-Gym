@@ -1,0 +1,3 @@
+model,accuracy,f1_macro
+Exercise Recognition,0.8965981812057932,0.9017424262176393
+Quality Classification,0.5517009093971034,0.5868259834471755

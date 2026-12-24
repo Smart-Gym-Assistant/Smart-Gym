@@ -1,0 +1,8 @@
+expected_exercise,biceps_curl,dumbbell_row,push_up,shoulder_press,side_bend,squat,triceps_extension
+biceps_curl,428,1,0,3,20,2,0
+dumbbell_row,45,391,0,0,12,0,0
+push_up,0,0,284,0,0,0,0
+shoulder_press,9,3,0,375,4,3,37
+side_bend,18,15,1,1,405,8,1
+squat,14,21,2,5,27,389,0
+triceps_extension,0,0,0,55,0,0,390
